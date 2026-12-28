@@ -11,6 +11,7 @@ export interface ProjectItem {
   image: string;
   imageAlt: string;
   imageAspect: string;
+  imageFit?: 'cover' | 'contain';
   githubUrl?: string;
   githubLabel?: string;
   liveUrl?: string;
@@ -237,9 +238,10 @@ export const PROJECTS: ProjectItem[] = [
       'Groq API',
       'WhatsApp Business Cloud API',
     ],
-    image: '/src/assets/images/project_udhaar_wise_1798465496179.jpg',
-    imageAlt: 'Udhaar Wise dark-mode business analytics and customer ledger dashboard preview',
+    image: '/assets/aistudio/Screenshot_2026-12-28_205244_922e0ea4.png',
+    imageAlt: 'Udhaar Wise AI-powered WhatsApp-first Business OS screenshot with tech stack badges and dashboard preview',
     imageAspect: 'aspect-[16/9]',
+    imageFit: 'contain',
     githubLabel: 'Repository Link Coming Soon',
     featured: true,
   },

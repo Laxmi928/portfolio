@@ -22,7 +22,9 @@ function ProjectImageFrame({
       type="button"
       onClick={onExpand}
       aria-label={`Inspect ${project.title} details`}
-      className={`group relative block w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#0c0c14] text-left cursor-pointer ${className}`}
+      className={`group relative block w-full overflow-hidden rounded-xl border border-white/[0.08] text-left cursor-pointer ${
+        project.imageFit === 'contain' ? 'bg-[#0d1117]' : 'bg-[#0c0c14]'
+      } ${className}`}
     >
       {!failed ? (
         <img
@@ -31,7 +33,11 @@ function ProjectImageFrame({
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+          className={`h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            project.imageFit === 'contain'
+              ? 'object-contain object-center group-hover:scale-[1.015]'
+              : 'object-cover object-center group-hover:scale-[1.03]'
+          }`}
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#161229] via-[#0c0c14] to-[#0e1729] p-6 text-center">
@@ -45,7 +51,11 @@ function ProjectImageFrame({
       {/* Subtle hover scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080c]/70 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-85"
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080c]/70 via-transparent to-transparent transition-opacity duration-300 ${
+          project.imageFit === 'contain'
+            ? 'opacity-0 group-hover:opacity-45'
+            : 'opacity-60 group-hover:opacity-85'
+        }`}
       />
 
       <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#0a0a12]/80 px-2.5 py-1.5 text-[11.5px] font-medium text-zinc-100 backdrop-blur-md opacity-0 transition-opacity duration-200 group-hover:opacity-100">
@@ -380,12 +390,16 @@ export function Projects() {
                 </h3>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-xl border border-white/[0.08] bg-[#09090f]">
+              <div className="mt-6 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d1117]">
                 <img
                   src={activeProject.image}
                   alt={activeProject.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="max-h-[340px] w-full object-cover object-center"
+                  className={`max-h-[420px] w-full ${
+                    activeProject.imageFit === 'contain'
+                      ? 'object-contain object-center'
+                      : 'object-cover object-center'
+                  }`}
                 />
               </div>
 
